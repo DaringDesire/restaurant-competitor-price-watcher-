@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RestroIQ</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:'Inter', sans-serif;
+}
+
+.phone{
+    width:375px;
+    height:812px;
+    background:#e6e6e6;
+    border-radius:45px;
+    overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,0.8);
+}
+
+
+.status{
+    height:48px;
+    background:#f5f5f5;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+    font-weight:600;
+    font-size:14px;
+}
+
+
+.top{
+    height:260px;
+    background:linear-gradient(to right,#7b8552 50%,#6f7848 50%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.logo{
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    border:3px solid #e6d9a8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#e6d9a8;
+    font-size:40px;
+    font-family:'Pacifico', cursive;
+}
+
+
+.content{
+    padding:25px 30px;
+}
+
+.subtitle{
+    font-size:13px;
+    color:#777;
+    margin-bottom:5px;
+}
+
+h2{
+    margin:0 0 18px;
+    font-size:22px;
+    font-weight:600;
+}
+
+
+.input{
+    width:100%;
+    padding:13px;
+    margin:8px 0;
+    border-radius:16px;
+    border:none;
+    background:#efefef;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    font-size:14px;
+}
+
+
+.forget{
+    text-align:right;
+    font-size:13px;
+    margin-top:4px;
+}
+
+
+.btn{
+    width:160px;          
+    padding:12px 0;        
+    margin:22px auto 8px;
+    display:block;
+    background:#7b8552;
+    border:none;
+    border-radius:28px;    
+    color:white;
+    font-size:17px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+
+.center{
+    text-align:center;
+    font-size:13px;
+}
+
+.red{ color:#e60000; cursor:pointer; }
+.blue{ color:#2f7f8a; cursor:pointer; }
+
+/* Hide */
+.screen{ display:none; }
+.active{ display:block; }
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <div class="status">
+        <div>9:41</div>
+        <div>📶 🔋</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="screen active" id="login">
+
+        <div class="top">
+            <div class="logo">RestroIQ</div>
+        </div>
+
+        <div class="content">
+            <div class="subtitle">Fill you’re details in here</div>
+            <h2>Welcome back, Captain!</h2>
+
+            <input class="input" placeholder="Username">
+            <input class="input" placeholder="Password" type="password">
+
+            <div class="forget">Forget Password?</div>
+
+            <button class="btn">Sign In</button>
+
+            <div class="center">
+                If not registered?
+                <span class="red" onclick="showSignup()">Sign up</span>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="screen" id="signup">
+
+        <div class="top">
+            <div class="logo">RestroIQ</div>
+        </div>
+
+        <div class="content">
+            <div class="subtitle">Fill you’re details in here</div>
+            <h2>Welcome , Captain!</h2>
+
+            <input class="input" placeholder="Name of the Restaurant">
+            <input class="input" placeholder="Owner Name">
+            <input class="input" placeholder="Email Address">
+            <input class="input" placeholder="Password" type="password">
+            <input class="input" placeholder="Confirm Password" type="password">
+            <input class="input" placeholder="Phone number">
+
+            <button class="btn">Sign Up</button>
+
+            <div class="center">
+                If it is registered?
+                <span class="blue" onclick="showLogin()">Sign In</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function showSignup(){
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("signup").classList.add("active");
+}
+function showLogin(){
+    document.getElementById("signup").classList.remove("active");
+    document.getElementById("login").classList.add("active");
+}
+</script>
+
+</body>
+</html>
